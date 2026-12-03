@@ -52,7 +52,17 @@ def main() -> int:
 
     os.makedirs(out_dir, exist_ok=True)
     with open(out_path, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(ENTRY)
+        fh.write(ENTRY + "\n")
+
+    # Read back what was written and verify it byte for byte: the
+    # entry line plus exactly one trailing newline, nothing else.
+    with open(out_path, "r", encoding="utf-8", newline="") as fh:
+        written = fh.read()
+    if written != ENTRY + "\n":
+        print("verification failed: entry.txt does not match the entry line",
+              file=sys.stderr)
+        return 1
+    print("verified entry.txt matches the entry line")
     print("wrote %d characters to %s" % (len(ENTRY), out_path))
     return 0
 
